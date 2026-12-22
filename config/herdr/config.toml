@@ -1,0 +1,193 @@
+# ~/.config/herdr/config.toml
+# herdr settings for running several Claude Code agents on macOS with a wide terminal.
+# Reference: https://herdr.dev/docs/config-reference/
+#
+# Apply without restarting:  herdr server reload-config   (or prefix+shift+r)
+
+onboarding = false
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Theme
+# ─────────────────────────────────────────────────────────────────────────────
+[theme]
+name         = "catppuccin"
+auto_switch  = true            # follow the host terminal's light/dark switch
+dark_name    = "catppuccin"
+light_name   = "catppuccin-latte"
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Terminal defaults
+# ─────────────────────────────────────────────────────────────────────────────
+[terminal]
+shell_mode = "auto"            # login shells on macOS => Homebrew/PATH is sane in new panes
+new_cwd    = "follow"          # new panes inherit the source workspace's cwd
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Updates — leave manifest_check ON.
+# Claude Code's idle/working/blocked comes from screen-manifest detection, and
+# remote manifests are how Herdr learns new Claude Code prompt shapes.
+# ─────────────────────────────────────────────────────────────────────────────
+[update]
+channel        = "preview"   # ignored by Homebrew/mise/Nix installs
+version_check  = true
+manifest_check = true
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Session restore
+# ─────────────────────────────────────────────────────────────────────────────
+[session]
+resume_agents_on_restore = true   # needs `herdr integration install claude`
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Worktrees — sibling-style checkouts instead of hidden under ~/.herdr
+# ─────────────────────────────────────────────────────────────────────────────
+[worktrees]
+directory = "~/Workspace/herdr-worktrees"
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Advanced — agents are verbose; 10 MB of scrollback disappears fast.
+# This is per pane, so budget accordingly if you run many panes.
+# ─────────────────────────────────────────────────────────────────────────────
+[advanced]
+scrollback_limit_bytes = 40000000
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Keybindings
+# Prefix stays ctrl+b. ctrl+alt is layered on top as direct chords — it is the
+# one modifier family Herdr's docs found effectively free across terminals and
+# unaffected by macOS option-key composing.
+# ─────────────────────────────────────────────────────────────────────────────
+[keys]
+prefix = "ctrl+b"
+
+# Indexed jumps
+switch_tab       = "prefix+1..9"
+switch_workspace = "prefix+shift+1..9"
+focus_agent      = "prefix+alt+1..9"     # jump straight to agent N in the panel
+
+# Agent-centric movement (unset by default)
+next_agent     = "prefix+alt+j"
+previous_agent = "prefix+alt+k"
+last_pane      = ["prefix+alt+o", "ctrl+alt+o"]
+
+# Worktrees
+open_worktree = "prefix+alt+g"
+# remove_worktree intentionally left unbound — destructive, use the row menu.
+
+# Panes
+focus_pane_left  = ["prefix+h", "ctrl+alt+h"]
+focus_pane_down  = ["prefix+j", "ctrl+alt+j"]
+focus_pane_up    = ["prefix+k", "ctrl+alt+k"]
+focus_pane_right = ["prefix+l", "ctrl+alt+l"]
+split_vertical   = ["prefix+v", "ctrl+alt+d"]
+split_horizontal = ["prefix+minus", "ctrl+alt+shift+d"]
+zoom             = ["prefix+z", "ctrl+alt+z"]
+
+# Tabs
+new_tab      = ["prefix+c", "ctrl+alt+c"]
+next_tab     = ["prefix+n", "ctrl+alt+]"]
+previous_tab = ["prefix+p", "ctrl+alt+["]
+
+# lazygit in a modal popup — no layout change, Esc goes to lazygit
+[[keys.command]]
+key         = "prefix+alt+w"
+type        = "popup"
+command     = "lazygit"
+description = "lazygit"
+width       = "90%"
+height      = "90%"
+
+# Throwaway shell without adding a split
+[[keys.command]]
+key         = "prefix+t"
+type        = "popup"
+command     = "exec \"${SHELL:-sh}\""
+description = "scratch shell"
+width       = "80%"
+height      = "80%"
+
+# Review the agent's diff beside the chat
+[[keys.command]]
+key         = "prefix+f"
+type        = "plugin_action"
+command     = "persiyanov.reviewr.toggle"
+description = "reviewr"
+
+# Live graph of the focused agent's session
+[[keys.command]]
+key         = "prefix+shift+z"
+type        = "plugin_action"
+command     = "furkankly.zoetrope.open"
+description = "zoetrope"
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# UI
+# ─────────────────────────────────────────────────────────────────────────────
+[ui]
+accent = "#d97757"
+
+# Wider sidebar for long workspace names.
+sidebar_width     = 44
+sidebar_min_width = 22
+sidebar_max_width = 52
+
+# Sort the agent panel by urgency, not by workspace order.
+# Blocked agents rise to the top instead of sitting wherever the project sits.
+agent_panel_sort = "priority"
+
+show_agent_labels_on_pane_borders = true   # know which agent owns which pane
+hide_tab_bar_when_single_tab      = false  # keep the "+" reachable in 1-tab spaces
+pane_scrollbars                   = false  # reclaim a column; wheel still scrolls
+confirm_close                     = true   # closing a workspace kills live agents
+prompt_new_tab_name               = true   # tab names show up in the sidebar row
+
+# ── Agent rows: state_text is what was missing from the default layout ────────
+[ui.sidebar.agents]
+row_gap = 0
+rows = [
+  ["state_icon", "workspace", "tab"],
+  ["state_text", "agent"],
+]
+
+# Per-agent override. NOTE: this REPLACES `rows` for claude, it does not extend it.
+# terminal_title_stripped surfaces what Claude Code is actually doing right now.
+[ui.sidebar.agents.rows_by_agent]
+claude = [
+  ["state_icon", "agent", "state_text"],
+  [{ token = "terminal_title_stripped", bold = true, dim = false }],
+  [{ token = "workspace", bold = false, dim = true }, "tab"],
+]
+
+[ui.sidebar.spaces]
+row_gap = 1
+rows = [
+  ["state_icon", "workspace"],
+  ["branch", "git_status"],
+]
+
+# ── Notifications: default delivery is "off", which is why agents finish silently
+[ui.toast]
+delivery      = "terminal"   # outer-terminal desktop notification; also works over SSH
+delay_seconds = 2            # ignore states that flicker and resolve themselves
+
+[ui.toast.herdr]
+position = "bottom-right"
+
+[ui.toast.clipboard]
+enabled = true
+
+[ui.sound]
+enabled = true
+
+[ui.sound.agents]
+claude = "on"
+codex  = "on"
+droid  = "off"

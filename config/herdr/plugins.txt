@@ -1,0 +1,6 @@
+dot/herdr-terminal-notifier
+ProjectAJ14/herdr-warp
+ProjectAJ14/herdr-claude-title
+ProjectAJ14/herdr-tab-agent
+persiyanov/herdr-reviewr
+furkankly/zoetrope/herdr-plugin

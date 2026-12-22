@@ -1,0 +1,239 @@
+{
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
+  "permissions": {
+    "allow": [
+      "mcp__plugin_eklavya_eklavya__panel_sync",
+      "mcp__plugin_eklavya_eklavya__panel_answer",
+      "mcp__plugin_eklavya_eklavya__present_question",
+      "mcp__plugin_eklavya_eklavya__log_session_concepts",
+      "mcp__plugin_eklavya_eklavya__get_session_quiz_plan",
+      "mcp__plugin_eklavya_eklavya__record_attempt",
+      "mcp__plugin_eklavya_eklavya__upsert_concepts",
+      "mcp__plugin_eklavya_eklavya__get_learner_profile",
+      "mcp__plugin_eklavya_eklavya__memory_search",
+      "mcp__plugin_eklavya_eklavya__memory_get"
+    ],
+    "deny": [
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.azure/**)",
+      "Read(~/.gnupg/**)",
+      "Read(~/.config/gh/**)",
+      "Read(~/.claude-accounts/**)",
+      "Read(~/.claude/.credentials*)"
+    ],
+    "defaultMode": "auto"
+  },
+  "skillOverrides": {
+    "code-review": "off",
+    "codebase-design": "off",
+    "diagnosing-bugs": "off",
+    "domain-modeling": "off",
+    "herdr": "off",
+    "improve-codebase-architecture": "off",
+    "java-spring-boot": "off",
+    "prototype": "off",
+    "research": "off",
+    "supabase-postgres-best-practices": "off",
+    "tdd": "off",
+    "grill-me": "off",
+    "grill-with-docs": "off",
+    "implement": "off",
+    "setup-matt-pocock-skills": "off",
+    "teach": "off",
+    "to-issues": "off",
+    "to-prd": "off",
+    "to-spec": "off",
+    "to-tickets": "off",
+    "triage": "off",
+    "wayfinder": "off",
+    "writing-great-skills": "off",
+    "handoff": "off"
+  },
+  "hooks": {
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ ! -x \"$HOME/.config/iterm2/cc-status\" ] || \"$HOME/.config/iterm2/cc-status\""
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ ! -x \"$HOME/.config/iterm2/cc-status\" ] || \"$HOME/.config/iterm2/cc-status\""
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ ! -x \"$HOME/.config/iterm2/cc-status\" ] || \"$HOME/.config/iterm2/cc-status\""
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ ! -x \"$HOME/.config/iterm2/cc-status\" ] || \"$HOME/.config/iterm2/cc-status\""
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ ! -x \"$HOME/.config/iterm2/cc-status\" ] || \"$HOME/.config/iterm2/cc-status\""
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ ! -x \"$HOME/.config/iterm2/cc-status\" ] || \"$HOME/.config/iterm2/cc-status\""
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ ! -x \"$HOME/.config/iterm2/cc-status\" ] || \"$HOME/.config/iterm2/cc-status\""
+          }
+        ]
+      }
+    ],
+    "StopFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ ! -x \"$HOME/.config/iterm2/cc-status\" ] || \"$HOME/.config/iterm2/cc-status\""
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ ! -x \"$HOME/.config/iterm2/cc-status\" ] || \"$HOME/.config/iterm2/cc-status\""
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ ! -x \"$HOME/.config/iterm2/cc-status\" ] || \"$HOME/.config/iterm2/cc-status\""
+          }
+        ]
+      }
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "bash -c 'plugin_dir=$(ls -d \"${CLAUDE_CONFIG_DIR:-$HOME/.claude}\"/plugins/cache/claude-hud/claude-hud/*/ 2>/dev/null | awk -F/ '\"'\"'{ print $(NF-1) \"\\t\" $(0) }'\"'\"' | sort -t. -k1,1n -k2,2n -k3,3n -k4,4n | tail -1 | cut -f2-); exec node \"${plugin_dir}dist/index.js\"'",
+    "padding": 0
+  },
+  "enabledPlugins": {
+    "claude-hud@claude-hud": true,
+    "eklavya@eklavya": true,
+    "jdtls-lsp@claude-plugins-official": true,
+    "cc-plugin-you-should-know@builtin": true,
+    "ponytail@ponytail": true,
+    "swift-lsp@claude-plugins-official": true,
+    "superpowers@anthropic-plugin-directory": true,
+    "code-review@anthropic-plugin-directory": true,
+    "context7@anthropic-plugin-directory": true,
+    "ralph-loop@anthropic-plugin-directory": true,
+    "playwright@anthropic-plugin-directory": true,
+    "github@anthropic-plugin-directory": true,
+    "claude-md-management@anthropic-plugin-directory": true,
+    "typescript-lsp@claude-plugins-official": true,
+    "commit-commands@anthropic-plugin-directory": true,
+    "figma@claude-plugins-official": true,
+    "design@anthropic-plugin-directory": true,
+    "it-reelsmaker@anthropic-plugin-directory": true
+  },
+  "extraKnownMarketplaces": {
+    "claude-hud": {
+      "source": {
+        "source": "github",
+        "repo": "jarrodwatts/claude-hud"
+      }
+    },
+    "eklavya": {
+      "source": {
+        "source": "github",
+        "repo": "ProjectAJ14/eklavya"
+      }
+    },
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      }
+    },
+    "claude-plugins-official": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/claude-plugins-official"
+      }
+    }
+  },
+  "effortLevel": "high",
+  "tui": "fullscreen",
+  "voice": {
+    "enabled": true,
+    "mode": "hold"
+  },
+  "skipWorkflowUsageWarning": true,
+  "switchModelsOnFlag": true,
+  "teammateMode": "auto",
+  "remoteControlAtStartup": false,
+  "agentPushNotifEnabled": true,
+  "skipAutoPermissionPrompt": true,
+  "autoMode": {
+    "soft_deny": [
+      "$defaults",
+      "Bash(mvn clean:*)",
+      "Bash(tectonic:*)"
+    ]
+  },
+  "voiceEnabled": true,
+  "sandbox": {
+    "enabled": true,
+    "excludedCommands": [
+      "gh *",
+      "git clone *",
+      "git fetch *",
+      "git pull *",
+      "git push *"
+    ]
+  }
+}

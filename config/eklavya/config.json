@@ -1,0 +1,18 @@
+{
+  "focus": "concept",
+  "focus_topic": null,
+  "providers": {
+    "observer": {
+      "kind": "anthropic",
+      "model": "claude-sonnet-5"
+    }
+  },
+  "quiz": {
+    "enabled": true,
+    "enforced": false,
+    "panel": true
+  },
+  "feedback": {
+    "enabled": true
+  }
+}
